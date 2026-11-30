@@ -21,6 +21,9 @@ namespace Emberbound
         //Check if enemy wont attack if stunned
         private bool isEnemyStunned;
 
+        //Amount of EXP to level up
+        private int expGap = 20;
+
         private AreaNames area; 
 
         //Allow slow text output
@@ -103,6 +106,7 @@ namespace Emberbound
                 int expGiven = _random.Next(enemy.Exp - 5, enemy.Exp + 5);
                 player.Exp += expGiven;
                 TypeText($"\nYou received {coinsGiven} coins and {expGiven} EXP!");
+                LevelUp();
 
                 TypeText($"\nYou traverse further in the {area}.");
                 return true;
@@ -350,6 +354,104 @@ namespace Emberbound
             else
             {
                 TypeText($"\nYou were unable to get away.");
+            }
+        }
+
+        private void LevelUp()
+        {
+            //Player levels up, choosing certain stat upgrade and increasing level up gap
+            if (player.Exp > expGap)
+            {
+                TypeText("\nYou have gained enough EXP to level up! Choose your upgrade:");
+                Console.WriteLine($"\n1: Max Health ({player.MaxHealth}) - +10");
+                Console.WriteLine($"2: Damage ({player.Damage}) - +3");
+                Console.WriteLine($"3: Defense ({player.Defense}) - +2");
+                Console.WriteLine($"4: Agility ({player.Agility}) - +2");
+
+                //Loop until user selects valid number
+                int choice = 0;
+                while (choice < 1 || choice > 4)
+                {
+                    string input = Console.ReadLine();
+                    try
+                    {
+                        choice = int.Parse(input);
+                    }
+                    catch (Exception e)
+                    {
+                        TypeText($"\n[Error]: {e.Message} Please try again.");
+                    }
+                }
+
+                //Effects for each level upgrade decision
+                switch (choice)
+                {
+                    //Upgrading Max Health
+                    case 1:
+                            player.MaxHealth += 10;
+                            player.CurrentHealth += 10;
+                            TypeText($"\nYour max health is now {player.MaxHealth}!");
+                            if (player.MaxHealth >= 60 && player.EquippedArmor != "Obsidian Plate")
+                            {
+                                player.EquippedArmor = "Obsidian Plate";
+                                TypeText($"\nArmor upgraded into {player.EquippedArmor}!");
+                            }
+                            else if (player.MaxHealth >= 45 && player.EquippedArmor != "Reinforced Chainmail" && player.EquippedArmor != "Obsidian Plate")
+                            {
+                                player.EquippedArmor = "Reinforced Chainmail";
+                                TypeText($"\nArmor upgraded into {player.EquippedArmor}!");
+                            }
+                        break;
+                    //Upgrading Damage
+                    case 2:
+                            player.Damage += 3;
+                            TypeText($"\nWeapon Upgraded! Your damage is now {player.Damage}!");
+                            if (player.Damage >= 25 && player.EquippedWeapon != "Enforced Steelblade")
+                            {
+                                player.EquippedWeapon = "Enforced Steelblade";
+                                TypeText($"\nWeapon forged into {player.EquippedWeapon}!");
+                            }
+                            else if (player.Damage >= 12 && player.EquippedWeapon != "Iron Sword" && player.EquippedWeapon != "Enforced Steelblade")
+                            {
+                                player.EquippedWeapon = "Iron Sword";
+                                TypeText($"\nWeapon forged into {player.EquippedWeapon}!");
+                            }
+                        break;
+                    //Upgrading Defense
+                    case 3:
+                            player.Defense += 2;
+                            TypeText($"\nShield Upgraded! Your defense is now {player.Defense}!");
+                            if (player.Defense >= 25 && player.EquippedShield != "Obsidian Bulwark")
+                            {
+                                player.EquippedShield = "Obsidian Bulwark";
+                                TypeText($"\nShield reinforced into {player.EquippedShield}!");
+                            }
+                            else if (player.Defense >= 12 && player.EquippedShield != "Iron Shield" && player.EquippedShield != "Obsidian Bulwark")
+                            {
+                                player.EquippedShield = "Iron Shield";
+                                TypeText($"\nShield reinforced into {player.EquippedShield}!");
+                            }
+                        break;
+                    //Upgrading Agility
+                    case 4:
+                            player.Agility += 2;
+                            TypeText($"\nBoots Enchanted! Your agility is now {player.Agility}!");
+                            if (player.Agility >= 25 && player.EquippedShoes != "Swiftstrider Treads")
+                            {
+                                player.EquippedShoes = "Swiftstrider Treads";
+                                TypeText($"\nBoots upgraded into {player.EquippedShoes}!");
+                            }
+                            else if (player.Agility >= 12 && player.EquippedShoes != "Iron Boots" && player.EquippedShoes != "Swiftstrider Treads")
+                            {
+                                player.EquippedShoes = "Iron Boots";
+                                TypeText($"\nBoots upgraded into {player.EquippedShoes}!");
+                            }
+                        break;
+                }
+
+                //Reset level gap
+                player.Exp -= expGap;
+                expGap = (int)(expGap * 1.2);
             }
         }
     }

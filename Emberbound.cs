@@ -6,7 +6,8 @@ using System.Threading;
 //3 at most, get more from shop (DONE)
 //When stats go above a certain limit, you change clothing name (DONE)
 //Shield to have 50% to stun enemy for next turn (DONE)
-//XP, gain a certain stat when level up (JUST NEED TO IMPLIMENT EXP LEVEL UP SYSTEM)
+//XP, gain a certain stat when level up (DONE)
+//Fix entering area name being always WisperingWoods
 
 namespace Emberbound
 {
