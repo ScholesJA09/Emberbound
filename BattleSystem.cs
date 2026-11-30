@@ -37,11 +37,12 @@ namespace Emberbound
             Console.WriteLine();
         }
 
-        public void SetUpBattle(Player playerInstance, Enemy enemyInstance)
+        public void SetUpBattle(Player playerInstance, Enemy enemyInstance, AreaNames currentArea)
         {
-            //Set up player and enemy
+            //Set up player, enemy and current area
             player = playerInstance;
             enemy = enemyInstance;
+            area = currentArea;
 
             //Set battle state to start
             state = BattleState.Start;
@@ -108,7 +109,7 @@ namespace Emberbound
                 TypeText($"\nYou received {coinsGiven} coins and {expGiven} EXP!");
                 LevelUp();
 
-                TypeText($"\nYou traverse further in the {area}.");
+                TypeText($"\nYou traverse further in the {GetFormattedAreaName(area)}.");
                 return true;
             }
 
@@ -452,6 +453,22 @@ namespace Emberbound
                 //Reset level gap
                 player.Exp -= expGap;
                 expGap = (int)(expGap * 1.2);
+            }
+        }
+
+        //Formatted area names
+        private string GetFormattedAreaName(AreaNames currentArea)
+        {
+            switch (currentArea)
+            {
+                case AreaNames.WhisperingWoods:
+                    return "Whispering Woods";
+                case AreaNames.MistyMountains:
+                    return "Misty Mountains";
+                case AreaNames.FrozenFortress:
+                    return "Frozen Fortress";
+                default:
+                    return currentArea.ToString();
             }
         }
     }

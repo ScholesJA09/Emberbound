@@ -42,7 +42,8 @@ namespace Emberbound
                     //Determine if boss enemy or not
                     Enemy enemy = GenerateEnemyForArea(i, j);
                     //Set up enemy encounter
-                    battleSystem.SetUpBattle(player, enemy);
+                    AreaNames currentArea = (AreaNames)(i - 1);
+                    battleSystem.SetUpBattle(player, enemy, currentArea);
 
                     //Game Over Screen if player is defeated
                     if (player.CurrentHealth <= 0)
@@ -54,7 +55,7 @@ namespace Emberbound
 
                 //Player completes area
                 AreaNames area = (AreaNames)i;
-                TypeText($"\nYou make it past the {area - 1} and find a camp.");
+                TypeText($"\nYou make it past the {GetFormattedAreaName(area - 1)} and find a camp.");
 
                 //Player goes to shop
                 OpenShop(i);
@@ -80,7 +81,7 @@ namespace Emberbound
         private void AnnounceArea(int currentArea)
         {
             AreaNames area = (AreaNames)currentArea;
-            TypeText($"\nEntering the {area - 1}");
+            TypeText($"\nEntering the {GetFormattedAreaName(area - 1)}");
         }
 
         private Enemy GenerateEnemyForArea(int area, int encounter)
@@ -270,6 +271,22 @@ namespace Emberbound
                         shopping = false;
                         break;
                 }
+            }
+        }
+
+        //Formatted area names
+        private string GetFormattedAreaName(AreaNames currentArea)
+        {
+            switch (currentArea)
+            {
+                case AreaNames.WhisperingWoods:
+                    return "Whispering Woods";
+                case AreaNames.MistyMountains:
+                    return "Misty Mountains";
+                case AreaNames.FrozenFortress:
+                    return "Frozen Fortress";
+                default:
+                    return currentArea.ToString();
             }
         }
     }

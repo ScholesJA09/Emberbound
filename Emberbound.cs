@@ -7,7 +7,7 @@ using System.Threading;
 //When stats go above a certain limit, you change clothing name (DONE)
 //Shield to have 50% to stun enemy for next turn (DONE)
 //XP, gain a certain stat when level up (DONE)
-//Fix entering area name being always WisperingWoods
+//Fix entering area name being always WisperingWoods (DONE)
 
 namespace Emberbound
 {
@@ -51,22 +51,27 @@ namespace Emberbound
             }
 
             TypeText($"\nGreetings {player.Name}, your jouney awaits...");
+            Prologue(player.Name);
 
             //Temperary showing stats
             //player.ShowStats();
-
-            //Temporary battle
-            //Enemy goblin = new Enemy("Goblin", 10, 5, 2, 3, 10);
-
-            //BattleSystem battle = new BattleSystem();
-
-            //battle.SetUpBattle(player, goblin);
 
             //Create GameLoop
             GameLoop gameLoop = new GameLoop(player);
 
             //Start Game
             gameLoop.StartJourney();
+        }
+
+        static void Prologue(string name)
+        {
+            TypeText($"\nAn unnatural winter known as the Gloom-Frost has swept across the realm.");
+            TypeText("Rivers have frozen solid, crops have turned to black ice, and frost-born beasts stalk the blizzards.");
+            TypeText($"\nAs a former trail guide, {name}, you have been entrusted with humanity's last hope:");
+            TypeText("a brass lantern housing the Eternal Ember—a holy flame that refuses to die.");
+            TypeText("\nYour mission: cross the frozen wilds and rekindle the Beacon of Solitude before the cold consumes everything.");
+            TypeText("\nPress Enter to step out into the snow...");
+            Console.ReadLine();
         }
     }
 }
