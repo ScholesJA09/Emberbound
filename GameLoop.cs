@@ -51,14 +51,35 @@ namespace Emberbound
                     //Game Over Screen if player is defeated
                     if (player.CurrentHealth <= 0)
                     {
-                        TypeText("\n=== GAME OVER ===");
+                        TypeText("\n=== ", newLine: false);
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        TypeText("GAME OVER", newLine: false);
+                        Console.ResetColor();
+                        TypeText(" ===");
                         return;
                     }
                 }
 
                 //Player completes area
                 AreaNames area = (AreaNames)i;
-                TypeText($"\nYou make it past the {GetFormattedAreaName(area - 1)} and find a camp.");
+                TypeText($"\nYou make it past the ", newLine: false);
+
+                //Areanames colors
+                switch (area - 1)
+                {
+                    case AreaNames.WhisperingWoods:
+                        Console.ForegroundColor = ConsoleColor.DarkGreen;
+                        break;
+                    case AreaNames.MistyMountains:
+                        Console.ForegroundColor = ConsoleColor.Magenta;
+                        break;
+                    case AreaNames.FrozenFortress:
+                        Console.ForegroundColor = ConsoleColor.DarkBlue;
+                        break;
+                }
+                TypeText($"{GetFormattedAreaName(area - 1)}", newLine: false);
+                Console.ResetColor();
+                TypeText(" and find a camp.");
 
                 //Player goes to shop
                 OpenShop(i);
@@ -86,6 +107,7 @@ namespace Emberbound
             AreaNames area = (AreaNames)(currentArea - 1);
             TypeText($"\nEntering the ", newLine: false);
 
+            //Areanames colors
             switch (area)
             {
                 case AreaNames.WhisperingWoods:
@@ -123,9 +145,9 @@ namespace Emberbound
             {
                 if (isAreaBoss)
                 {
-                    return new Enemy("Magma Golem", 42, 11, 8, 9, 40, 40);
+                    return new Enemy("Magma Golem", 1, 11, 8, 9, 40, 40); //Health=42
                 }
-                return new Enemy("Cinder Skeleton", 22, 8, 4, 6, 15, 17);
+                return new Enemy("Cinder Skeleton", 1, 8, 4, 6, 15, 17); //Health=22
             }
 
             //Frozen Fortress
@@ -133,9 +155,9 @@ namespace Emberbound
             {
                 if (isAreaBoss)
                 {
-                    return new Enemy("Glacial Sentinal", 65, 15, 10, 10, 70, 65);
+                    return new Enemy("Glacial Sentinal", 1, 15, 10, 10, 70, 65); //Health=65
                 }
-                return new Enemy("Frozen Knight", 38, 12, 8, 9, 20, 22);
+                return new Enemy("Frozen Knight", 1, 12, 8, 9, 20, 22); //Health=38
             }
         }
 
@@ -147,11 +169,31 @@ namespace Emberbound
             while(shopping)
             {
                 Console.WriteLine($"\n--- WANDERING MERCHANT (Coins: {player.Coins}) ---");
-                Console.WriteLine("1: Consume Vitality Pill (+10 Max Health) - 20 Coins");
-                Console.WriteLine("2: Sharpen Weapon (+3 Damage) - 15 Coins");
-                Console.WriteLine("3: Reinforce Shield (+2 Defense) - 15 Coins");
-                Console.WriteLine("4: Enchant Boots (+2 Agility) - 10 Coins");
-                Console.WriteLine("5: Buy Healing Potion (3 Max) - 10 Coins");
+                Console.Write("1: Consume Vitality Pill (");
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.Write("+10 Max Health");
+                Console.ResetColor();
+                Console.WriteLine(") - 20 Coins");
+                Console.Write("2: Sharpen Weapon (");
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.Write("+3 Damage");
+                Console.ResetColor();
+                Console.WriteLine(") - 15 Coins");
+                Console.Write("3: Reinforce Shield (");
+                Console.ForegroundColor = ConsoleColor.Blue;
+                Console.Write("+2 Defense");
+                Console.ResetColor();
+                Console.WriteLine(") - 15 Coins");
+                Console.Write("4: Enchant Boots (");
+                Console.ForegroundColor = ConsoleColor.Yellow;
+                Console.Write("+2 Agility");
+                Console.ResetColor();
+                Console.WriteLine(") - 10 Coins");
+                Console.Write("5: Buy Healing Potion (");
+                Console.ForegroundColor = ConsoleColor.Gray;
+                Console.Write("3 Max");
+                Console.ResetColor();
+                Console.WriteLine(") - 10 Coins");
                 Console.WriteLine("6: Leave Shop and Continue Journey");
 
                 //Loop until user selects valid number

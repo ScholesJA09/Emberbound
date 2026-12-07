@@ -58,10 +58,10 @@ namespace Emberbound
             TypeText($"\nA {enemy.Name} appeared!");
 
             //Determine who goes first based on agility
-            DetermineTurnOrder();
+            DetermineTurnOrder(currentArea);
         }
 
-        private void DetermineTurnOrder()
+        private void DetermineTurnOrder(AreaNames area)
         {
             //Loop until either player or enemy dies, or player retreats
             while (player.CurrentHealth > 0 && enemy.Health > 0 && state != BattleState.Loss)
@@ -70,25 +70,25 @@ namespace Emberbound
                 {
                     //If player's agility is greater than or equal to enemy, go first
                     PlayerTurnPrompt();
-                    if (CheckBattleOver()) break;
+                    if (CheckBattleOver(area)) break;
 
                     EnemyTurn();
-                    if (CheckBattleOver()) break;
+                    if (CheckBattleOver(area)) break;
                 }
 
                 else
                 {
                     //If enemy's agility is greate than the player, go first
                     EnemyTurn();
-                    if (CheckBattleOver()) break;
+                    if (CheckBattleOver(area)) break;
 
                     PlayerTurnPrompt();
-                    if (CheckBattleOver()) break;
+                    if (CheckBattleOver(area)) break;
                 }
             }
         }
 
-        private bool CheckBattleOver()
+        private bool CheckBattleOver(AreaNames area)
         {
             //Player dies
             if (player.CurrentHealth <= 0)
@@ -112,7 +112,24 @@ namespace Emberbound
                 TypeText($"\nYou received {coinsGiven} coins and {expGiven} EXP!");
                 LevelUp();
 
-                TypeText($"\nYou traverse further in the {GetFormattedAreaName(area)}.");
+                TypeText($"\nYou traverse further in the ", newLine: false);
+
+                //Areanames colors
+                switch (area)
+                {
+                    case AreaNames.WhisperingWoods:
+                        Console.ForegroundColor = ConsoleColor.DarkGreen;
+                        break;
+                    case AreaNames.MistyMountains:
+                        Console.ForegroundColor = ConsoleColor.Magenta;
+                        break;
+                    case AreaNames.FrozenFortress:
+                        Console.ForegroundColor = ConsoleColor.DarkBlue;
+                        break;
+                }
+                TypeText($"{GetFormattedAreaName(area)}");
+                Console.ResetColor();
+
                 return true;
             }
 
@@ -132,7 +149,11 @@ namespace Emberbound
 
             //Player actions
             TypeText("\nChoose your action:");
-            Console.WriteLine("\n====================");
+            Console.Write($"\n==");
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.Write($"Current Health: {player.CurrentHealth}");
+            Console.ResetColor();
+            Console.WriteLine($"==");
             Console.Write("1: ");
             Console.ForegroundColor = ConsoleColor.Red;
             Console.WriteLine("Attack");
@@ -153,7 +174,7 @@ namespace Emberbound
             Console.ForegroundColor = ConsoleColor.Yellow;
             Console.WriteLine("Retreat");
             Console.ResetColor();
-            Console.WriteLine("====================");
+            Console.WriteLine("======================");
 
             int playerDecision = 0;
 
@@ -354,12 +375,24 @@ namespace Emberbound
             //See enemy stats
             TypeText($"\nScanning {enemy.Name}...");
 
-            Console.WriteLine("\n==============================");
-            Console.WriteLine($"Health: {enemy.Health}");
-            Console.WriteLine($"Damage: {enemy.Damage}");
-            Console.WriteLine($"Defense: {enemy.Defense}");
-            Console.WriteLine($"Agility: {enemy.Agility}");
-            Console.WriteLine("==============================");
+            Console.WriteLine("\n==========");
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.Write($"Health: ");
+            Console.ResetColor();
+            Console.WriteLine($"{enemy.Health}");
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.Write($"Damage: ");
+            Console.ResetColor();
+            Console.WriteLine($"{enemy.Damage}");
+            Console.ForegroundColor = ConsoleColor.Blue;
+            Console.Write($"Defense: ");
+            Console.ResetColor();
+            Console.WriteLine($"{enemy.Defense}");
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.Write($"Agility: ");
+            Console.ResetColor();
+            Console.WriteLine($"{enemy.Agility}");
+            Console.WriteLine("==========");
         }
 
         private void OnPlayerRetreat()
@@ -382,10 +415,28 @@ namespace Emberbound
             if (player.Exp > expGap)
             {
                 TypeText("\nYou have gained enough EXP to level up! Choose your upgrade:");
-                Console.WriteLine($"\n1: Max Health ({player.MaxHealth}) - +10");
-                Console.WriteLine($"2: Damage ({player.Damage}) - +3");
-                Console.WriteLine($"3: Defense ({player.Defense}) - +2");
-                Console.WriteLine($"4: Agility ({player.Agility}) - +2");
+                Console.WriteLine("\n========================");
+                Console.Write($"1: ");
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.Write($"Max Health");
+                Console.ResetColor();
+                Console.WriteLine($" ({player.MaxHealth}) - +10");
+                Console.Write($"2: ");
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.Write($"Damage");
+                Console.ResetColor();
+                Console.WriteLine($" ({player.Damage}) - +3");
+                Console.Write($"3: ");
+                Console.ForegroundColor = ConsoleColor.Blue;
+                Console.Write($"Defense");
+                Console.ResetColor();
+                Console.WriteLine($" ({player.Defense}) - +2");
+                Console.Write($"4: ");
+                Console.ForegroundColor = ConsoleColor.Yellow;
+                Console.Write($"Agility");
+                Console.ResetColor();
+                Console.WriteLine($" ({player.Agility}) - +2");
+                Console.WriteLine("========================");
 
                 //Loop until user selects valid number
                 int choice = 0;

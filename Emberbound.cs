@@ -1,14 +1,6 @@
 ﻿using System;
 using System.Threading;
 
-//NOTES
-//Instead of Spell Book, you have healing potions that heal you a certain amount
-//3 at most, get more from shop (DONE)
-//When stats go above a certain limit, you change clothing name (DONE)
-//Shield to have 50% to stun enemy for next turn (DONE)
-//XP, gain a certain stat when level up (DONE)
-//Fix entering area name being always WisperingWoods (DONE)
-
 namespace Emberbound
 {
     class Emberbound
@@ -29,9 +21,13 @@ namespace Emberbound
 
         static void Main()
         {
+            Console.ForegroundColor = ConsoleColor.DarkGray;
             Console.WriteLine("========================================");
+            Console.ForegroundColor = ConsoleColor.DarkYellow;
             TypeText("          WELCOME TO EMBERBOUND         ");
+            Console.ForegroundColor = ConsoleColor.DarkGray;
             Console.WriteLine("========================================");
+            Console.ResetColor();
 
             Player player = new Player();
             bool isValidName = false;
@@ -44,7 +40,7 @@ namespace Emberbound
 
                 try
                 {
-                    player = new Player(input, 30, 5, 5, 5, 0, 25, 0, "Leather Tunic", "Rusty Dagger", "Wooden Shield", "Leather Boots", 3, 1);
+                    player = new Player(input, 30, 5, 5, 5, 0, 30, 0, "Leather Tunic", "Rusty Dagger", "Wooden Shield", "Leather Boots", 3, 1);
                     isValidName = true;
                 }
                 catch (Exception e)
@@ -64,6 +60,8 @@ namespace Emberbound
 
             //Start Game
             gameLoop.StartJourney();
+
+            //After game loop, past frozen fortress, dont let it go to merchant camp, make epilogue here.
         }
 
         static void Prologue(string name)
