@@ -24,17 +24,20 @@ namespace Emberbound
         //Amount of EXP to level up
         private int expGap = 20;
 
-        private AreaNames area; 
+        private AreaNames area;
 
         //Allow slow text output
-        private static void TypeText(string text, int delayMilliseconds = 50)
+        private static void TypeText(string text, int delayMilliseconds = 50, bool newLine = true)
         {
             foreach (char c in text)
             {
                 Console.Write(c);
                 Thread.Sleep(delayMilliseconds);
             }
-            Console.WriteLine();
+            if (newLine)
+            {
+                Console.WriteLine();
+            }
         }
 
         public void SetUpBattle(Player playerInstance, Enemy enemyInstance, AreaNames currentArea)
@@ -130,11 +133,26 @@ namespace Emberbound
             //Player actions
             TypeText("\nChoose your action:");
             Console.WriteLine("\n====================");
-            Console.WriteLine("1: Attack");
-            Console.WriteLine("2: Defend");
-            Console.WriteLine("3: Use Healing Potion");
-            Console.WriteLine("4: Scan");
-            Console.WriteLine("5: Retreat");
+            Console.Write("1: ");
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("Attack");
+            Console.ResetColor();
+            Console.Write("2: ");
+            Console.ForegroundColor = ConsoleColor.Blue;
+            Console.WriteLine("Defend");
+            Console.ResetColor();
+            Console.Write("3: ");
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine("Use Healing Potion");
+            Console.ResetColor();
+            Console.Write("4: ");
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine("Scan");
+            Console.ResetColor();
+            Console.Write("5: ");
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine("Retreat");
+            Console.ResetColor();
             Console.WriteLine("====================");
 
             int playerDecision = 0;

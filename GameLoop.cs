@@ -17,14 +17,17 @@ namespace Emberbound
         }
 
         //Allow slow text output
-        private static void TypeText(string text, int delayMilliseconds = 50)
+        private static void TypeText(string text, int delayMilliseconds = 50, bool newLine = true)
         {
             foreach (char c in text)
             {
                 Console.Write(c);
                 Thread.Sleep(delayMilliseconds);
             }
-            Console.WriteLine();
+            if (newLine)
+            {
+                Console.WriteLine();
+            }
         }
 
         public void StartJourney()
@@ -80,8 +83,24 @@ namespace Emberbound
 
         private void AnnounceArea(int currentArea)
         {
-            AreaNames area = (AreaNames)currentArea;
-            TypeText($"\nEntering the {GetFormattedAreaName(area - 1)}");
+            AreaNames area = (AreaNames)(currentArea - 1);
+            TypeText($"\nEntering the ", newLine: false);
+
+            switch (area)
+            {
+                case AreaNames.WhisperingWoods:
+                    Console.ForegroundColor = ConsoleColor.DarkGreen;
+                    break;
+                case AreaNames.MistyMountains:
+                    Console.ForegroundColor = ConsoleColor.Magenta;
+                    break;
+                case AreaNames.FrozenFortress:
+                    Console.ForegroundColor = ConsoleColor.DarkBlue;
+                    break;
+            }
+
+            TypeText($"{GetFormattedAreaName(area)}");
+            Console.ResetColor();
         }
 
         private Enemy GenerateEnemyForArea(int area, int encounter)
