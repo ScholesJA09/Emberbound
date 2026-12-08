@@ -150,9 +150,9 @@ namespace Emberbound
             {
                 if (isAreaBoss)
                 {
-                    return new Enemy("Forest Troll", 1, 6, 4, 7, 25, 25); //Health=20
+                    return new Enemy("Forest Troll", 20, 6, 4, 7, 25, 25);
                 }
-                return new Enemy("Goblin Scout", 1, 3, 2, 3, 10, 12); //Health=5
+                return new Enemy("Goblin Scout", 5, 4, 2, 3, 10, 12);
             }
 
             //Misty Mountains
@@ -160,9 +160,9 @@ namespace Emberbound
             {
                 if (isAreaBoss)
                 {
-                    return new Enemy("Magma Golem", 1, 11, 8, 9, 40, 40); //Health=42
+                    return new Enemy("Magma Golem", 32, 11, 8, 9, 40, 40);
                 }
-                return new Enemy("Cinder Skeleton", 1, 8, 4, 6, 15, 17); //Health=22
+                return new Enemy("Cinder Skeleton", 15, 8, 4, 6, 15, 17);
             }
 
             //Frozen Fortress
@@ -170,9 +170,9 @@ namespace Emberbound
             {
                 if (isAreaBoss)
                 {
-                    return new Enemy("Glacial Sentinal", 1, 15, 10, 10, 70, 65); //Health=65
+                    return new Enemy("Glacial Sentinal", 50, 15, 10, 12, 70, 65);
                 }
-                return new Enemy("Frozen Knight", 1, 12, 8, 9, 20, 22); //Health=38
+                return new Enemy("Frozen Knight", 24, 12, 8, 10, 20, 22);
             }
         }
 
@@ -196,7 +196,7 @@ namespace Emberbound
                 Console.WriteLine(") - 15 Coins");
                 Console.Write("3: Reinforce Shield (");
                 Console.ForegroundColor = ConsoleColor.Blue;
-                Console.Write("+2 Defense");
+                Console.Write("+3 Defense");
                 Console.ResetColor();
                 Console.WriteLine(") - 15 Coins");
                 Console.Write("4: Enchant Boots (");
@@ -238,12 +238,12 @@ namespace Emberbound
                             player.CurrentHealth += 10;
                             player.Coins -= 20;
                             TypeText($"\nYou took the pill! Your max health is now {player.MaxHealth}!");
-                            if (player.MaxHealth >= 60 && player.EquippedArmor != "Obsidian Plate")
+                            if (player.MaxHealth >= 70 && player.EquippedArmor != "Obsidian Plate")
                             {
                                 player.EquippedArmor = "Obsidian Plate";
                                 TypeText($"\nArmor upgraded into {player.EquippedArmor}!");
                             }
-                            else if (player.MaxHealth >= 45 && player.EquippedArmor != "Reinforced Chainmail" && player.EquippedArmor != "Obsidian Plate")
+                            else if (player.MaxHealth >= 50 && player.EquippedArmor != "Reinforced Chainmail" && player.EquippedArmor != "Obsidian Plate")
                             {
                                 player.EquippedArmor = "Reinforced Chainmail";
                                 TypeText($"\nArmor upgraded into {player.EquippedArmor}!");
@@ -261,7 +261,7 @@ namespace Emberbound
                             player.Damage += 3;
                             player.Coins -= 15;
                             TypeText($"\nWeapon Upgraded! Your damage is now {player.Damage}!");
-                            if (player.Damage >= 25 && player.EquippedWeapon != "Enforced Steelblade")
+                            if (player.Damage >= 20 && player.EquippedWeapon != "Enforced Steelblade")
                             {
                                 player.EquippedWeapon = "Enforced Steelblade";
                                 TypeText($"\nWeapon forged into {player.EquippedWeapon}!");
@@ -281,10 +281,10 @@ namespace Emberbound
                     case 3:
                         if (player.Coins >= 15)
                         {
-                            player.Defense += 2;
+                            player.Defense += 3;
                             player.Coins -= 15;
                             TypeText($"\nShield Upgraded! Your defense is now {player.Defense}!");
-                            if (player.Defense >= 25 && player.EquippedShield != "Obsidian Bulwark")
+                            if (player.Defense >= 20 && player.EquippedShield != "Obsidian Bulwark")
                             {
                                 player.EquippedShield = "Obsidian Bulwark";
                                 TypeText($"\nShield reinforced into {player.EquippedShield}!");
@@ -307,12 +307,12 @@ namespace Emberbound
                             player.Agility += 2;
                             player.Coins -= 10;
                             TypeText($"\nBoots Enchanted! Your agility is now {player.Agility}!");
-                            if (player.Agility >= 25 && player.EquippedShoes != "Swiftstrider Treads")
+                            if (player.Agility >= 17 && player.EquippedShoes != "Swiftstrider Treads")
                             {
                                 player.EquippedShoes = "Swiftstrider Treads";
                                 TypeText($"\nBoots upgraded into {player.EquippedShoes}!");
                             }
-                            else if (player.Agility >= 12 && player.EquippedShoes != "Iron Boots" && player.EquippedShoes != "Swiftstrider Treads")
+                            else if (player.Agility >= 9 && player.EquippedShoes != "Iron Boots" && player.EquippedShoes != "Swiftstrider Treads")
                             {
                                 player.EquippedShoes = "Iron Boots";
                                 TypeText($"\nBoots upgraded into {player.EquippedShoes}!");
@@ -327,7 +327,7 @@ namespace Emberbound
                     case 5:
                         if (player.EquippedHealingPotions >= 3)
                         {
-                            TypeText("\nYou already have the maxxed amount of healing potions!");
+                            TypeText("\nYou already have the maximum amount of healing potions!");
                             break;
                         }
 

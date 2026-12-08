@@ -363,7 +363,7 @@ namespace Emberbound
                 else
                 {
                     player.CurrentHealth += 10;
-                    TypeText($"\nRestored 10 Health! Current Health: {player.CurrentHealth}");
+                    TypeText($"\nRestored 10 Health!");
                 }
                 
                 player.EquippedHealingPotions--;
@@ -430,7 +430,7 @@ namespace Emberbound
                 Console.ForegroundColor = ConsoleColor.Blue;
                 Console.Write($"Defense");
                 Console.ResetColor();
-                Console.WriteLine($" ({player.Defense}) - +2");
+                Console.WriteLine($" ({player.Defense}) - +3");
                 Console.Write($"4: ");
                 Console.ForegroundColor = ConsoleColor.Yellow;
                 Console.Write($"Agility");
@@ -489,7 +489,7 @@ namespace Emberbound
                         break;
                     //Upgrading Defense
                     case 3:
-                            player.Defense += 2;
+                            player.Defense += 3;
                             TypeText($"\nShield Upgraded! Your defense is now {player.Defense}!");
                             if (player.Defense >= 25 && player.EquippedShield != "Obsidian Bulwark")
                             {

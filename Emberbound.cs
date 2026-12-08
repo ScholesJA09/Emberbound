@@ -52,9 +52,6 @@ namespace Emberbound
             TypeText($"\nGreetings {player.Name}, your jouney awaits...");
             Prologue(player.Name);
 
-            //Temperary showing stats
-            //player.ShowStats();
-
             //Create GameLoop
             GameLoop gameLoop = new GameLoop(player);
 
@@ -62,7 +59,10 @@ namespace Emberbound
             gameLoop.StartJourney();
 
             //After player completes all areas, end game
-            Epilogue(player.Name);
+            if (player.CurrentHealth > 0)
+            {
+                Epilogue(player.Name);
+            }
         }
 
         static void Prologue(string name)
