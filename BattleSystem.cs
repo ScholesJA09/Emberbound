@@ -358,7 +358,7 @@ namespace Emberbound
                 {
                     int smallHealthGained = player.MaxHealth - player.CurrentHealth;
                     player.CurrentHealth += smallHealthGained;
-                    TypeText($"\nRestored {smallHealthGained} Health! Current Health: {player.CurrentHealth}");
+                    TypeText($"\nRestored {smallHealthGained} Health!");
                 }
                 else
                 {

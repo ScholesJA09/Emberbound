@@ -61,7 +61,8 @@ namespace Emberbound
             //Start Game
             gameLoop.StartJourney();
 
-            //After game loop, past frozen fortress, dont let it go to merchant camp, make epilogue here.
+            //After player completes all areas, end game
+            Epilogue(player.Name);
         }
 
         static void Prologue(string name)
@@ -86,6 +87,33 @@ namespace Emberbound
             Console.ResetColor();
             TypeText("before the cold consumes everything.");
             TypeText("\nPress Enter to step out into the snow...");
+            Console.ReadLine();
+        }
+
+        static void Epilogue(string name)
+        {
+            TypeText("\nWith the final guardian shattered, you approach the cold, unlit hearth at the summit.");
+            TypeText("You unlatch your brass lantern and pour the ", newLine: false);
+            Console.ForegroundColor = ConsoleColor.DarkYellow;
+            TypeText("Eternal Ember ", newLine: false);
+            Console.ResetColor();
+            TypeText("into the ancient furnace.");
+
+            TypeText("\nWith a deafening roar, golden fire erupts skyward—the ", newLine: false);
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            TypeText("Beacon of Solitude ", newLine: false);
+            Console.ResetColor();
+            TypeText("blazes back to life!");
+
+            TypeText("\nAcross the realm, the ", newLine: false);
+            Console.ForegroundColor = ConsoleColor.DarkMagenta;
+            TypeText("Gloom-Frost ", newLine: false);
+            Console.ResetColor();
+            TypeText("shatters before the spreading warmth.");
+
+            TypeText("Black ice melts from the fields, frozen rivers rush once more, and the frost-born beasts flee back into the dark.");
+            TypeText($"\nYour trail ends here, {name}. Spring has returned to the realm.");
+            TypeText("\nPress Enter to complete your journey...");
             Console.ReadLine();
         }
     }

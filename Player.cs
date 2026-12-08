@@ -53,10 +53,22 @@ namespace Emberbound
         public void ShowStats()
         {
             Console.WriteLine("\n==============================");
-            Console.WriteLine($"Max Health: {MaxHealth}");
-            Console.WriteLine($"Damage: {Damage}");
-            Console.WriteLine($"Defense: {Defense}");
-            Console.WriteLine($"Agility: {Agility}");
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.Write($"Max Health: ");
+            Console.ResetColor();
+            Console.WriteLine($"{MaxHealth}");
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.Write($"Damage: ");
+            Console.ResetColor();
+            Console.WriteLine($"{Damage}");
+            Console.ForegroundColor = ConsoleColor.Blue;
+            Console.Write($"Defense: ");
+            Console.ResetColor();
+            Console.WriteLine($"{Defense}");
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.Write($"Agility: ");
+            Console.ResetColor();
+            Console.WriteLine($"{Agility}");
             Console.WriteLine($"Coins: {Coins}");
             Console.WriteLine($"Armor: {EquippedArmor}");
             Console.WriteLine($"Weapon: {EquippedWeapon}");

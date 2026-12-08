@@ -79,26 +79,41 @@ namespace Emberbound
                 }
                 TypeText($"{GetFormattedAreaName(area - 1)}", newLine: false);
                 Console.ResetColor();
-                TypeText(" and find a camp.");
 
-                //Player goes to shop
-                OpenShop(i);
-
-                //Player rests, gaining small amount of health before going to next area
-                //Checks to make sure restHeal doesn't go above maxHealth
-                int restHeal = 10;
-                if (player.MaxHealth - player.CurrentHealth < 10)
+                //Player finds camp if not in last area
+                if (i != totalAreas)
                 {
-                    int restSmallerHeal = player.MaxHealth - player.CurrentHealth;
-                    TypeText($"\nYou settle in for the night, recovering {restSmallerHeal} Health.");
-                    player.CurrentHealth += restSmallerHeal;
+                    TypeText(" and find a camp.");
 
+                    //Player goes to shop
+                    OpenShop(i);
+
+                    //Player rests, gaining small amount of health before going to next area
+                    //Checks to make sure restHeal doesn't go above maxHealth
+                    int restHeal = 10;
+                    if (player.MaxHealth - player.CurrentHealth < 10)
+                    {
+                        int restSmallerHeal = player.MaxHealth - player.CurrentHealth;
+                        TypeText($"\nYou settle in for the night, recovering {restSmallerHeal} Health.");
+                        player.CurrentHealth += restSmallerHeal;
+
+                    }
+                    else
+                    {
+                        TypeText($"\nYou settle in for the night, recovering {restHeal} Health.");
+                        player.CurrentHealth += restHeal;
+                    }
                 }
+
+                //Player complets last area and completes game (epilogue)
                 else
                 {
-                    TypeText($"\nYou settle in for the night, recovering {restHeal} Health.");
-                    player.CurrentHealth += restHeal;
+                    TypeText(" and make it to the ", newLine: false);
+                    Console.ForegroundColor = ConsoleColor.Cyan;
+                    TypeText("Beacon of Solitude");
+                    Console.ResetColor();
                 }
+                
             }
         }
 
@@ -194,11 +209,12 @@ namespace Emberbound
                 Console.Write("3 Max");
                 Console.ResetColor();
                 Console.WriteLine(") - 10 Coins");
-                Console.WriteLine("6: Leave Shop and Continue Journey");
+                Console.WriteLine("6: Show Stats");
+                Console.WriteLine("7: Leave Shop and Continue Journey");
 
                 //Loop until user selects valid number
                 int choice = 0;
-                while(choice < 1 || choice > 6)
+                while(choice < 1 || choice > 7)
                 {
                     string input = Console.ReadLine();
                     try
@@ -326,8 +342,12 @@ namespace Emberbound
                             TypeText("\nNot enough coins!");
                         }
                         break;
-                    //Leaving Shop
+                    //Showing player stats
                     case 6:
+                        player.ShowStats();
+                        break;
+                    //Leaving Shop
+                    case 7:
                         TypeText("\nYou pack your gear and leave the merchant.");
                         shopping = false;
                         break;
