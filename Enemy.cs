@@ -4,16 +4,18 @@
     {
         protected string name;
         protected int health;
+        protected int maxHealth;
         protected int damage;
         protected int defense;
         protected int agility;
         protected int coins;
         protected int exp;
 
-        public Enemy(string name, int health, int damage, int defense, int agility, int coins, int exp)
+        public Enemy(string name, int health, int maxHealth, int damage, int defense, int agility, int coins, int exp)
         {
             Name = name;
             Health = health;
+            MaxHealth = maxHealth;
             Damage = damage;
             Defense = defense;
             Agility = agility;
@@ -40,6 +42,19 @@
             set
             {
                 health = value;
+            }
+        }
+
+        public int MaxHealth
+        {
+            get => maxHealth;
+            set
+            {
+                if (value < 0)
+                {
+                    throw new System.Exception("Max Health cannot be negative.");
+                }
+                maxHealth = value;
             }
         }
 

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Security.Policy;
 using System.Threading;
 
 namespace Emberbound
@@ -50,7 +51,38 @@ namespace Emberbound
             }
 
             TypeText($"\nGreetings {player.Name}, your jouney awaits...");
-            Prologue(player.Name);
+
+            //Ask player if they want to read prologue
+            TypeText("\nWould you like to read the prologue? (Y/N)");
+            string decision = Console.ReadLine();
+
+            while (decision != "Y" && decision != "N")
+            {
+                TypeText("\nInvalid input. Must be either Y or N.");
+                decision = Console.ReadLine();
+            }
+
+            //Player decides to read prologue
+            if (decision == "Y")
+            {
+                Prologue(player.Name);
+            }
+
+            //Ask player if they want to read the combat/action rules
+            TypeText("\nWould you like to view the Combat Field Guide before setting out? (Y/N)");
+            decision = Console.ReadLine();
+
+            while (decision != "Y" && decision != "N")
+            {
+                TypeText("\nInvalid input. Must be either Y or N.");
+                decision = Console.ReadLine();
+            }
+
+            //Player decides to read combat/action rules
+            if (decision == "Y")
+            {
+                CombatRules();
+            }
 
             //Create GameLoop
             GameLoop gameLoop = new GameLoop(player);
@@ -87,6 +119,43 @@ namespace Emberbound
             Console.ResetColor();
             TypeText("before the cold consumes everything.");
             TypeText("\nPress Enter to step out into the snow...");
+            Console.ReadLine();
+        }
+
+        static void CombatRules()
+        {
+            Console.WriteLine("\n================ COMBAT FIELD GUIDE ================");
+            TypeText("When you face an enemy on the trail, whoever has higher Agility strikes first.");
+            TypeText("\nOn your turn, choose one of five actions to survive:");
+
+            Console.Write("1. ");
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.Write("Attack");
+            Console.ResetColor();
+            Console.WriteLine(" - Strike with your weapon (10% miss / 10% crit for 2x damage).");
+            Console.Write("2. ");
+            Console.ForegroundColor = ConsoleColor.Blue;
+            Console.Write("Defend");
+            Console.ResetColor();
+            Console.WriteLine(" - Raise your shield (+50% Defense) with a 50% chance to counter-stun the enemy's next turn.");
+            Console.Write("3. ");
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.Write("Use Healing Potion");
+            Console.ResetColor();
+            Console.WriteLine(" - Drink a healing potion to restore 10 HP (max 3 carried).");
+            Console.Write("4. ");
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.Write("Scan");
+            Console.ResetColor();
+            Console.WriteLine(" - Reveal the enemy's Health, Damage, Defense, and Agility.");
+            Console.Write("5. ");
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.Write("Retreat");
+            Console.ResetColor();
+            Console.WriteLine(" - Attempt to flee the battle (50% success rate).");
+            Console.WriteLine("====================================================");
+
+            TypeText("\nPress Enter when you are ready to begin...");
             Console.ReadLine();
         }
 

@@ -54,9 +54,9 @@ namespace Emberbound
         {
             Console.WriteLine("\n==============================");
             Console.ForegroundColor = ConsoleColor.Green;
-            Console.Write($"Max Health: ");
+            Console.Write($"Health: ");
             Console.ResetColor();
-            Console.WriteLine($"{MaxHealth}");
+            Console.WriteLine($"{CurrentHealth}/{MaxHealth}");
             Console.ForegroundColor = ConsoleColor.Red;
             Console.Write($"Damage: ");
             Console.ResetColor();

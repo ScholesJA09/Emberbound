@@ -150,9 +150,9 @@ namespace Emberbound
             {
                 if (isAreaBoss)
                 {
-                    return new Enemy("Forest Troll", 20, 6, 4, 7, 25, 25);
+                    return new Enemy("Forest Troll", 20, 20, 6, 4, 7, 25, 25);
                 }
-                return new Enemy("Goblin Scout", 5, 4, 2, 3, 10, 12);
+                return new Enemy("Goblin Scout", 5, 5, 4, 2, 3, 10, 12);
             }
 
             //Misty Mountains
@@ -160,9 +160,9 @@ namespace Emberbound
             {
                 if (isAreaBoss)
                 {
-                    return new Enemy("Magma Golem", 32, 11, 8, 9, 40, 40);
+                    return new Enemy("Magma Golem", 32, 32, 11, 8, 9, 40, 40);
                 }
-                return new Enemy("Cinder Skeleton", 15, 8, 4, 6, 15, 17);
+                return new Enemy("Cinder Skeleton", 15, 15, 8, 4, 6, 15, 17);
             }
 
             //Frozen Fortress
@@ -170,9 +170,9 @@ namespace Emberbound
             {
                 if (isAreaBoss)
                 {
-                    return new Enemy("Glacial Sentinal", 50, 15, 10, 12, 70, 65);
+                    return new Enemy("Glacial Sentinal", 50, 50, 15, 10, 12, 70, 65);
                 }
-                return new Enemy("Frozen Knight", 24, 12, 8, 10, 20, 22);
+                return new Enemy("Frozen Knight", 24, 24, 12, 8, 10, 20, 22);
             }
         }
 
@@ -238,7 +238,7 @@ namespace Emberbound
                             player.CurrentHealth += 10;
                             player.Coins -= 20;
                             TypeText($"\nYou took the pill! Your max health is now {player.MaxHealth}!");
-                            if (player.MaxHealth >= 70 && player.EquippedArmor != "Obsidian Plate")
+                            if (player.MaxHealth >= 80 && player.EquippedArmor != "Obsidian Plate")
                             {
                                 player.EquippedArmor = "Obsidian Plate";
                                 TypeText($"\nArmor upgraded into {player.EquippedArmor}!");
@@ -307,7 +307,7 @@ namespace Emberbound
                             player.Agility += 2;
                             player.Coins -= 10;
                             TypeText($"\nBoots Enchanted! Your agility is now {player.Agility}!");
-                            if (player.Agility >= 17 && player.EquippedShoes != "Swiftstrider Treads")
+                            if (player.Agility >= 15 && player.EquippedShoes != "Swiftstrider Treads")
                             {
                                 player.EquippedShoes = "Swiftstrider Treads";
                                 TypeText($"\nBoots upgraded into {player.EquippedShoes}!");

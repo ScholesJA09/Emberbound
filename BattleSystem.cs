@@ -375,11 +375,11 @@ namespace Emberbound
             //See enemy stats
             TypeText($"\nScanning {enemy.Name}...");
 
-            Console.WriteLine("\n==========");
+            Console.WriteLine("\n===========");
             Console.ForegroundColor = ConsoleColor.Green;
             Console.Write($"Health: ");
             Console.ResetColor();
-            Console.WriteLine($"{enemy.Health}");
+            Console.WriteLine($"{enemy.Health}/{enemy.MaxHealth}");
             Console.ForegroundColor = ConsoleColor.Red;
             Console.Write($"Damage: ");
             Console.ResetColor();
@@ -392,7 +392,7 @@ namespace Emberbound
             Console.Write($"Agility: ");
             Console.ResetColor();
             Console.WriteLine($"{enemy.Agility}");
-            Console.WriteLine("==========");
+            Console.WriteLine("===========");
         }
 
         private void OnPlayerRetreat()
@@ -461,12 +461,12 @@ namespace Emberbound
                             player.MaxHealth += 10;
                             player.CurrentHealth += 10;
                             TypeText($"\nYour max health is now {player.MaxHealth}!");
-                            if (player.MaxHealth >= 60 && player.EquippedArmor != "Obsidian Plate")
+                            if (player.MaxHealth >= 80 && player.EquippedArmor != "Obsidian Plate")
                             {
                                 player.EquippedArmor = "Obsidian Plate";
                                 TypeText($"\nArmor upgraded into {player.EquippedArmor}!");
                             }
-                            else if (player.MaxHealth >= 45 && player.EquippedArmor != "Reinforced Chainmail" && player.EquippedArmor != "Obsidian Plate")
+                            else if (player.MaxHealth >= 50 && player.EquippedArmor != "Reinforced Chainmail" && player.EquippedArmor != "Obsidian Plate")
                             {
                                 player.EquippedArmor = "Reinforced Chainmail";
                                 TypeText($"\nArmor upgraded into {player.EquippedArmor}!");
@@ -476,7 +476,7 @@ namespace Emberbound
                     case 2:
                             player.Damage += 3;
                             TypeText($"\nWeapon Upgraded! Your damage is now {player.Damage}!");
-                            if (player.Damage >= 25 && player.EquippedWeapon != "Enforced Steelblade")
+                            if (player.Damage >= 20 && player.EquippedWeapon != "Enforced Steelblade")
                             {
                                 player.EquippedWeapon = "Enforced Steelblade";
                                 TypeText($"\nWeapon forged into {player.EquippedWeapon}!");
@@ -491,7 +491,7 @@ namespace Emberbound
                     case 3:
                             player.Defense += 3;
                             TypeText($"\nShield Upgraded! Your defense is now {player.Defense}!");
-                            if (player.Defense >= 25 && player.EquippedShield != "Obsidian Bulwark")
+                            if (player.Defense >= 20 && player.EquippedShield != "Obsidian Bulwark")
                             {
                                 player.EquippedShield = "Obsidian Bulwark";
                                 TypeText($"\nShield reinforced into {player.EquippedShield}!");
@@ -506,12 +506,12 @@ namespace Emberbound
                     case 4:
                             player.Agility += 2;
                             TypeText($"\nBoots Enchanted! Your agility is now {player.Agility}!");
-                            if (player.Agility >= 25 && player.EquippedShoes != "Swiftstrider Treads")
+                            if (player.Agility >= 15 && player.EquippedShoes != "Swiftstrider Treads")
                             {
                                 player.EquippedShoes = "Swiftstrider Treads";
                                 TypeText($"\nBoots upgraded into {player.EquippedShoes}!");
                             }
-                            else if (player.Agility >= 12 && player.EquippedShoes != "Iron Boots" && player.EquippedShoes != "Swiftstrider Treads")
+                            else if (player.Agility >= 9 && player.EquippedShoes != "Iron Boots" && player.EquippedShoes != "Swiftstrider Treads")
                             {
                                 player.EquippedShoes = "Iron Boots";
                                 TypeText($"\nBoots upgraded into {player.EquippedShoes}!");
