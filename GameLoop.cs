@@ -266,7 +266,7 @@ namespace Emberbound
                                 player.EquippedWeapon = "Enforced Steelblade";
                                 TypeText($"\nWeapon forged into {player.EquippedWeapon}!");
                             }
-                            else if (player.Damage >= 12 && player.EquippedWeapon != "Iron Sword" && player.EquippedWeapon != "Enforced Steelblade")
+                            else if (player.Damage >= 11 && player.EquippedWeapon != "Iron Sword" && player.EquippedWeapon != "Enforced Steelblade")
                             {
                                 player.EquippedWeapon = "Iron Sword";
                                 TypeText($"\nWeapon forged into {player.EquippedWeapon}!");
@@ -289,7 +289,7 @@ namespace Emberbound
                                 player.EquippedShield = "Obsidian Bulwark";
                                 TypeText($"\nShield reinforced into {player.EquippedShield}!");
                             }
-                            else if (player.Defense >= 12 && player.EquippedShield != "Iron Shield" && player.EquippedShield != "Obsidian Bulwark")
+                            else if (player.Defense >= 11 && player.EquippedShield != "Iron Shield" && player.EquippedShield != "Obsidian Bulwark")
                             {
                                 player.EquippedShield = "Iron Shield";
                                 TypeText($"\nShield reinforced into {player.EquippedShield}!");
